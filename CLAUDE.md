@@ -3,8 +3,8 @@
 ## Stack
 - **Static HTML/CSS/JS** — no build system, no frameworks
 - **Hosting**: AWS S3 + CloudFront (live)
-- **Domain**: `www.huronhelpinghands.org` (DNS at SquareSpace)
-- **DNS**: Route53 (nameservers set in SquareSpace registrar)
+- **Domain**: `www.huronhelpinghands.org` (registered at Route 53)
+- **DNS**: Route53
 - **Region**: us-east-2 (S3), us-east-1 (ACM/CloudFront)
 
 ## Project Structure
@@ -40,7 +40,7 @@ docs/                          # Planning documents
 ```bash
 # Deploy to S3 (additive — `--delete` is blocked by the global safety guard;
 # to prune removed files, run the delete yourself on the admin profile)
-aws s3 sync site/ s3://www.huronhelpinghands.org/ --region us-east-2 --exclude ".DS_Store" --exclude "*/.DS_Store"
+aws s3 sync site/ s3://www.huronhelpinghands.org/ --region us-east-2 --cache-control no-cache --exclude ".DS_Store" --exclude "*/.DS_Store"
 
 # Invalidate CloudFront cache (once distribution is created)
 aws cloudfront create-invalidation --distribution-id ECK9AA6465NAB --paths "/*"
@@ -67,7 +67,7 @@ aws dynamodb scan --table-name hhh-newsletter --region us-east-2 --output table
 ### Route53 Hosted Zone
 - **Zone ID**: `Z023946711WSYHRBEF0CT`
 - **Records**: A ALIAS (naked + www) → CloudFront, ACM validation CNAME, SPF, DKIM, DMARC
-- **Nameservers** (set in SquareSpace):
+- **Nameservers** (set under Route 53 → Registered domains):
   - `ns-885.awsdns-46.net`
   - `ns-1441.awsdns-52.org`
   - `ns-417.awsdns-52.com`

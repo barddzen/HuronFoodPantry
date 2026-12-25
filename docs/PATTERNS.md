@@ -53,4 +53,4 @@ HuronFoodPantry/
 - Nav and footer live in `js/main.js` — single source of truth
 - Styles in `css/style.css` using CSS variables — no `!important`
 - Keep language accessible — this serves community members seeking assistance
-- Deploy: `aws s3 sync site/ s3://www.huronhelpinghands.org/ --delete --region us-east-2`
+- Deploy: `aws s3 sync site/ s3://www.huronhelpinghands.org/ --region us-east-2 --cache-control no-cache --exclude ".DS_Store" --exclude "*/.DS_Store"`

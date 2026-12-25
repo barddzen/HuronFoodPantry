@@ -65,7 +65,7 @@ Single-purpose newsletter signup function.
 | Error Document | `index.html` |
 | Public Access Block | Not configured (all public) |
 | Bucket Policy | `PublicReadGetObject` (`s3:GetObject` for `*`) |
-| Contents | Static website (HTML, CSS, JS) deployed from `website/` |
+| Contents | Static website (HTML, CSS, JS) deployed from `site/` |
 
 ### CloudFront
 
@@ -88,7 +88,11 @@ Single-purpose newsletter signup function.
 
 ### Route 53
 
-**No hosted zone in AWS** — DNS for `huronhelpinghands.org` is managed externally. The CNAME or A record pointing `www.huronhelpinghands.org` to `d3rfsda8muk9go.cloudfront.net` must be configured at the external DNS provider.
+Registration and DNS for `huronhelpinghands.org` are both in this AWS account. The registration moved from Squarespace on 2026-12-25 (transfer lock, auto-renew and contact privacy on, expires 2029-12-25).
+
+- **Zone ID:** `Z023946711WSYHRBEF0CT`
+- **Nameservers:** `ns-885.awsdns-46.net`, `ns-1441.awsdns-52.org`, `ns-417.awsdns-52.com`, `ns-1680.awsdns-18.co.uk`
+- **Site records:** apex and `www` are A aliases to `d3rfsda8muk9go.cloudfront.net`
 
 ### ACM (us-east-1)
 
@@ -127,7 +131,7 @@ Single-purpose newsletter signup function.
 5. API Gateway + Integration      (needs Lambda ARN)
 6. S3 Bucket + Website Hosting    (independent)
 7. CloudFront Distribution        (needs S3 origin, ACM cert)
-8. External DNS Records           (needs CloudFront domain for CNAME/A)
+8. Route 53 Records               (needs CloudFront domain for A aliases)
 9. Deploy Frontend to S3          (needs S3 bucket)
 ```
 
@@ -149,7 +153,7 @@ aws acm request-certificate \
 # Note the CertificateArn from output — needed for CloudFront config
 # Get the DNS validation records:
 # aws acm describe-certificate --certificate-arn <ARN> --region us-east-1 --query 'Certificate.DomainValidationOptions'
-# Add the CNAME validation records at the external DNS provider
+# Add the CNAME validation record to Route 53 zone Z023946711WSYHRBEF0CT
 # Wait for status ISSUED before creating CloudFront distribution
 ```
 
@@ -279,7 +283,7 @@ aws lambda add-permission \
 echo "API Endpoint: https://$API_ID.execute-api.us-east-2.amazonaws.com"
 ```
 
-**Note:** After creating the API Gateway, update the newsletter signup form in `website/get-involved-newsletter.html` with the new API endpoint URL if the API ID changes.
+**Note:** After creating the API Gateway, update the newsletter signup form in `site/get-involved-newsletter.html` with the new API endpoint URL if the API ID changes.
 
 ### 6. S3 Bucket + Website Hosting
 
@@ -371,20 +375,24 @@ aws cloudfront create-distribution \
 # Wait for status "Deployed" before testing (5-15 minutes)
 ```
 
-### 8. External DNS Records
+### 8. Route 53 Records
 
-DNS for `huronhelpinghands.org` is NOT managed in AWS Route 53. Configure these records at the external DNS provider:
+Set these in zone `Z023946711WSYHRBEF0CT`. If the zone itself has to be recreated, AWS assigns new nameservers; set them on the domain under Route 53 → Registered domains.
 
 | Name | Type | Value |
 |------|------|-------|
-| `www.huronhelpinghands.org` | CNAME | `d3rfsda8muk9go.cloudfront.net` (or new CloudFront domain from step 7) |
+| `huronhelpinghands.org` | A (alias) | `d3rfsda8muk9go.cloudfront.net` (or new CloudFront domain from step 7) |
+| `www.huronhelpinghands.org` | A (alias) | `d3rfsda8muk9go.cloudfront.net` (or new CloudFront domain from step 7) |
 | ACM validation record | CNAME | (get from `aws acm describe-certificate` output in step 1) |
+| `huronhelpinghands.org` | TXT | `"v=spf1 -all"` |
+| `_dmarc.huronhelpinghands.org` | TXT | `"v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s"` |
+| `_domainkey.huronhelpinghands.org` | TXT | `"v=DKIM1; p="` |
 
 ### 9. Deploy Frontend to S3
 
 ```bash
 # Sync website files to S3
-aws s3 sync website/ s3://www.huronhelpinghands.org/ --delete --region us-east-2
+aws s3 sync site/ s3://www.huronhelpinghands.org/ --region us-east-2 --cache-control no-cache --exclude ".DS_Store" --exclude "*/.DS_Store"
 
 # Invalidate CloudFront cache
 aws cloudfront create-invalidation \
@@ -399,7 +407,7 @@ aws cloudfront create-invalidation \
 | Component | Source Path |
 |-----------|------------|
 | Lambda (newsletter signup) | `lambda/hhh-newsletter-signup.py` |
-| Website pages | `website/*.html` |
+| Website pages | `site/*.html` |
 | Site content | `site/` |
 
 ---
@@ -421,7 +429,7 @@ aws dynamodb restore-table-to-point-in-time \
 
 ### Website Content
 
-All HTML files are in git — redeploy from `website/` folder.
+All HTML files are in git — redeploy from `site/` folder.
 
 ---
 
@@ -433,7 +441,7 @@ All HTML files are in git — redeploy from `website/` folder.
 1. ~~**PITR is DISABLED** on `hhh-newsletter` table~~ **RESOLVED: PITR enabled (Mar 4, 2026)**
 2. ~~**DeletionProtection is OFF** on `hhh-newsletter` table~~ **RESOLVED: DeletionProtection enabled (Mar 4, 2026)**
 3. ~~**CORS AllowOrigins is `*`** on API Gateway~~ **RESOLVED: Restricted to `https://www.huronhelpinghands.org` (Mar 4, 2026)**
-4. **DNS managed externally** — no Route 53 hosted zone; ACM validation relies on external DNS provider
+4. ~~**DNS managed externally**~~ **RESOLVED: DNS and registration are both in Route 53 (Dec 25, 2026)**
 5. ~~**PriceClass_All** on CloudFront~~ **RESOLVED: Changed to PriceClass_100 (Mar 4, 2026)**
 
 ### Drift Update — 2026-03-11
