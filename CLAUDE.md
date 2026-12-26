@@ -96,7 +96,7 @@ aws dynamodb scan --table-name hhh-newsletter --region us-east-2 --output table
 - Font: Source Sans Pro from Google Fonts, with system stack fallback
 - Responsive breakpoints: 1080px (mobile nav), 900px, 620px, 385px
 - Hours, address, phone and the food assistance button stay on the first screen of the home page
-- Campaigns: `CAMPAIGNS` in `js/main.js` holds each campaign's last day; everything marked `data-campaign` hides itself after it
+- Campaigns: `CAMPAIGNS` in `js/main.js` holds each campaign's last day; after it, everything marked `data-campaign` hides itself and everything marked `data-campaign-ended` appears
 
 ## Content Guidelines
 - Language should be accessible — this serves community members seeking food assistance

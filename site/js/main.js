@@ -18,7 +18,8 @@
   gtag('config', GA_ID);
 })();
 
-// Last day each campaign runs. After it, everything marked data-campaign="name" hides itself.
+// Last day each campaign runs. After it, everything marked data-campaign="name" hides itself
+// and everything marked data-campaign-ended="name" appears.
 var CAMPAIGNS = { 'simply-give': '2026-12-26' };
 
 var MAP_URL = 'https://maps.google.com/?q=607+S+Main+St+Huron+OH+44839';
@@ -76,9 +77,15 @@ document.body.insertAdjacentHTML('beforeend', siteFooter);
 
 document.querySelectorAll('[data-mark]').forEach(function (el) { el.innerHTML = MARK_SVG; });
 
+function campaignOver(name) {
+  var lastDay = CAMPAIGNS[name];
+  return !lastDay || new Date() > new Date(lastDay + 'T23:59:59');
+}
 document.querySelectorAll('[data-campaign]').forEach(function (el) {
-  var lastDay = CAMPAIGNS[el.getAttribute('data-campaign')];
-  if (!lastDay || new Date() > new Date(lastDay + 'T23:59:59')) el.hidden = true;
+  el.hidden = campaignOver(el.getAttribute('data-campaign'));
+});
+document.querySelectorAll('[data-campaign-ended]').forEach(function (el) {
+  el.hidden = !campaignOver(el.getAttribute('data-campaign-ended'));
 });
 
 var page = window.location.pathname.split('/').pop() || 'index.html';
