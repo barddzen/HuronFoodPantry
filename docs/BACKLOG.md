@@ -10,14 +10,14 @@ This doc is the only record of outstanding work. The records carried over on 202
 
 ## To verify
 
-- **Facebook token after 2027-03-26.** Facebook lists that as the date "data access expires". Check that new posts still reach the home page; if not, repeat recipe steps 4 and 5 in `docs/facebook-access/setup-steps.md`.
-- **Alert email for the Facebook sync.** `admin@hookedonyutz.com` was still pending confirmation on 2026-12-26; alerts don't arrive until David clicks the AWS link.
+(none)
 
 ## TODO
 
+- **Show the pantry the simplified logo.** The redesign uses the heart-and-hands shape without its lettering, and it went live 2026-12-26 with no record that they have seen it. `/card` still uses the original.
+- **Prune the unused `css/style.css` from the site bucket** (David, admin profile). The redesign replaced it on 2026-12-26; nothing links to it.
+
 - **Photography** (design overhaul): pull usable images from Facebook; request specific shots from client for the gaps.
-- **Optional design polish**: warm accent (`--hhh-warm`) used more, hero imagery.
-- **Client action — delete stray S3 object:** `aws s3 rm s3://www.huronhelpinghands.org/.DS_Store` (run on admin profile — deletes are blocked on the `claude` profile).
 - **Flag to confirm — Vine & Olive location.** Research places it in Sandusky (4917 Milan Rd), not Huron. Cards omit city so nothing wrong is shown, but confirm it's the intended sponsor.
 - **Flag to confirm — GFS** = Gordon Food Service, a national distributor (HQ Grand Rapids, MI) — included as supplier/sponsor.
 
@@ -28,7 +28,7 @@ This doc is the only record of outstanding work. The records carried over on 202
 
 ## Deferred
 
-(none)
+- **Check the Facebook token after 2027-03-26.** Facebook lists that as the date "data access expires". Revisit that week: check that new posts still reach the home page; if not, repeat recipe steps 4 and 5 in `docs/facebook-access/setup-steps.md`.
 
 ## Won't do
 
@@ -40,6 +40,11 @@ This doc is the only record of outstanding work. The records carried over on 202
 
 - "News from the pantry" shows the latest three Facebook posts, newest largest. `hhh-facebook-sync` runs hourly and writes `news/posts.json` and photos to the site bucket; `site/js/news.js` displays them and falls back to Facebook's page box if they can't load.
 - `#noweb` in a post keeps it off the site and `#pin` keeps it on top. Repeated text shows once, and posts without words are skipped.
+- Failure alerts go to `admin@hookedonyutz.com`; the subscription was confirmed 2026-12-26.
+
+### Stray S3 object (closed 2026-12-26)
+
+- **Client action — delete stray S3 object:** `aws s3 rm s3://www.huronhelpinghands.org/.DS_Store` (run on admin profile — deletes are blocked on the `claude` profile). A bucket listing on 2026-12-26 shows it is gone.
 
 ### Site redesign (2026-12-26, deployed + verified live)
 
@@ -83,7 +88,7 @@ This doc is the only record of outstanding work. The records carried over on 202
 
 ## Archived
 
-(none)
+- **Optional design polish**: warm accent (`--hhh-warm`) used more, hero imagery. Superseded 2026-12-26: the redesign dropped the warm palette, and hero photos are covered by the Photography row.
 
 
 ## Carried rows, not yet folded in (2026-09-17)
