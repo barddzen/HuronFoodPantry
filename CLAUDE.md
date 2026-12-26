@@ -25,12 +25,18 @@ site/                          # Deploy target — all files here go to S3
 ├── css/inner.css              # Lists, steps, dates, needs, newsletter form
 ├── js/mark.js                 # Heart-and-hands logo shape as inline SVG (load before main.js)
 ├── js/main.js                 # Nav + footer injection, campaign dates, mobile menu
+├── js/news.js                 # Home page: shows news/posts.json, or Facebook's page box if it can't load
 └── images/                    # Logo files (webp + originals)
 
 mockups/refresh/               # Dec 2026 redesign mockups (NOT deployed); index-with-facebook-sync.html = news layout for the Facebook sync
 
 lambda/                        # Lambda function source
 ├── hhh-newsletter-signup.py   # Newsletter signup handler (Python 3.12)
+└── hhh-facebook-sync.py       # Hourly: latest Facebook posts → news/ in the site bucket
+
+scripts/
+├── setup-facebook-sync.sh     # Create or update the sync (David runs it, admin profile)
+└── store-facebook-token.py    # Get and store a new Facebook Page token
 
 print-assets/                  # Print deliverables (NOT deployed) — logo master + QR/label PDFs
 ├── hhh_transv2.png            # Transparent logo master (source for all logo assets)
@@ -63,6 +69,10 @@ aws cloudfront create-invalidation --distribution-id ECK9AA6465NAB --paths "/*"
 - **API Gateway**: `hhh-api` (HTTP API, ID: `hphusllru8`)
   - Endpoint: `https://hphusllru8.execute-api.us-east-2.amazonaws.com/newsletter`
   - Route: `POST /newsletter`
+
+- **Facebook sync**: Lambda `hhh-facebook-sync`, EventBridge rule of the same name (hourly), role `hhh-facebook-sync-role`, secret `huronfoodpantry/facebook-page-token`, alarm `hhh-facebook-sync-errors` → SNS `hhh-alerts`
+  - Owns the `news/` folder in the site bucket. It isn't in `site/`, so never copy or prune it during a deploy
+  - Post tags: `#noweb` keeps a post off the site, `#pin` keeps it on top. Setup and token renewal: `docs/facebook-access/setup-steps.md`
 
 ### Pull Newsletter Subscribers
 ```bash

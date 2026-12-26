@@ -14,9 +14,9 @@
 |-------|-----|------|-------|--------------------|------|---------|
 | `hhh-newsletter` | `email` (S) HASH | None | 0 | true | ENABLED | PAY_PER_REQUEST |
 
-### Lambda Functions (1 total)
+### Lambda Functions (2 total)
 
-Single-purpose newsletter signup function.
+Newsletter signup (below) and the [Facebook sync](#facebook-sync).
 
 | Function | Handler | Runtime | Arch | Timeout | Memory | Env Vars |
 |----------|---------|---------|------|---------|--------|----------|
@@ -25,6 +25,27 @@ Single-purpose newsletter signup function.
 - **Role:** `arn:aws:iam::019524460192:role/hhh-newsletter-lambda-role`
 - **Code size:** 777 bytes
 - **CodeSha256:** `EQhUzZlFwDJjXWOC6gKVYb0iKiRoFIDPsf5cOr0P5/M=`
+
+### Facebook sync
+
+Added 2026-12-26. Every hour it copies the pantry's latest three Facebook posts to `news/` in the site bucket. If it stops, the home page keeps the last posts, or shows Facebook's page box if `news/posts.json` is missing.
+
+| Piece | Name |
+|-------|------|
+| Lambda | `hhh-facebook-sync`, `lambda_function.lambda_handler`, python3.12, x86_64, 60s, 128 MB, source `lambda/hhh-facebook-sync.py` |
+| Env vars | `SECRET_NAME=huronfoodpantry/facebook-page-token`, `SITE_BUCKET=www.huronhelpinghands.org` |
+| Role | `hhh-facebook-sync-role`: read that secret, read and write `news/*`, write its own logs |
+| Schedule | EventBridge rule `hhh-facebook-sync`, `rate(1 hour)` |
+| Secret | `huronfoodpantry/facebook-page-token`, JSON with `page_id` and `page_token` |
+| Alert | CloudWatch alarm `hhh-facebook-sync-errors` (3 failed hours) → SNS `hhh-alerts` → `admin@hookedonyutz.com` |
+| Meta app | "Huron Pantry Website", ID `1195396409507150`, under David's Facebook account |
+
+**Rebuild:** after the S3 bucket exists, run these two, the second on the admin profile (it uses `default`). Getting a new token is covered in `docs/facebook-access/setup-steps.md`.
+
+```bash
+python3 /Users/davidyutzy/Development/HuronFoodPantry/scripts/store-facebook-token.py
+bash /Users/davidyutzy/Development/HuronFoodPantry/scripts/setup-facebook-sync.sh
+```
 
 ### API Gateway (HTTP API v2)
 
@@ -133,6 +154,7 @@ Registration and DNS for `huronhelpinghands.org` are both in this AWS account. T
 7. CloudFront Distribution        (needs S3 origin, ACM cert)
 8. Route 53 Records               (needs CloudFront domain for A aliases)
 9. Deploy Frontend to S3          (needs S3 bucket)
+10. Facebook sync                 (needs S3 bucket; see "Facebook sync" above)
 ```
 
 ---

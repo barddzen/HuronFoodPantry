@@ -53,13 +53,16 @@
     </section>
 
     <section class="section section--band">
-      <div class="wrap facebook">
-        <div>
+      <div class="wrap">
+        <div class="news__head">
           <h2>News from the pantry</h2>
-          <p>For more frequent updates, photos, and community news, follow us on Facebook!</p>
-          <a class="btn btn--line" href="https://www.facebook.com/profile.php?id=100067649997052" target="_blank" rel="noopener">See our latest posts</a>
+          <a class="btn btn--line" href="https://www.facebook.com/profile.php?id=100067649997052" target="_blank" rel="noopener">Follow us on Facebook</a>
         </div>
-        <iframe title="Huron Helping Hands Food Pantry on Facebook" src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fprofile.php%3Fid%3D100067649997052&amp;tabs&amp;width=340&amp;height=130&amp;small_header=false&amp;adapt_container_width=true&amp;hide_cover=false&amp;show_facepile=false" width="340" height="130" scrolling="no" loading="lazy" allow="encrypted-media; web-share"></iframe>
+        <div class="news news--loading" id="news-posts"></div>
+        <div class="facebook" id="news-fallback" hidden>
+          <p>For more frequent updates, photos, and community news, follow us on Facebook!</p>
+          <iframe title="Huron Helping Hands Food Pantry on Facebook" src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fprofile.php%3Fid%3D100067649997052&amp;tabs&amp;width=340&amp;height=130&amp;small_header=false&amp;adapt_container_width=true&amp;hide_cover=false&amp;show_facepile=false" width="340" height="130" scrolling="no" loading="lazy" allow="encrypted-media; web-share"></iframe>
+        </div>
       </div>
     </section>
 
@@ -112,5 +115,6 @@
   </main>
   <script src="js/mark.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/news.js"></script>
 </body>
 </html>

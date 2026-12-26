@@ -37,11 +37,24 @@
 .split .split__side h2 { font-size: 1.625rem; }
 .split--even { grid-template-columns: 1fr 1fr; }
 
-/* Facebook's own page box */
+/* News: the latest Facebook posts, newest largest */
+.news__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; margin-bottom: 24px; }
+.news__head .btn { color: var(--heading); }
+.news { display: grid; grid-template-columns: 1.55fr 1fr; grid-template-rows: auto 1fr; gap: 24px clamp(32px, 4vw, 56px); }
+.news[hidden], .facebook[hidden] { display: none; }
+.news--loading { min-height: 280px; }
+.post { display: grid; grid-template-columns: 150px 1fr; gap: 22px; align-content: start; }
+.post--lead { grid-row: 1 / 3; grid-template-columns: 1.25fr 1fr; }
+.post--text, .post--lead.post--text { grid-template-columns: 1fr; }
+.post time { color: var(--ink-soft); font-size: 1rem; }
+.post__text { margin-block: 4px 8px; overflow-wrap: anywhere; }
+.post--lead .post__text { color: var(--heading); font-size: clamp(1.25rem, 1.8vw, 1.5rem); font-weight: 600; line-height: 1.35; }
+.post__photo { width: 100%; aspect-ratio: 1; border-radius: 6px; object-fit: cover; object-position: center 30%; background: var(--rule); }
+.post--lead .post__photo { aspect-ratio: 5 / 4; }
+
+/* Facebook's own page box, shown only if posts can't load */
 .facebook { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; }
-.facebook > div { flex: 1 1 320px; }
-.facebook h2 { margin-bottom: 0.4em; }
-.facebook .btn { margin-top: 16px; color: var(--heading); }
+.facebook p { flex: 1 1 320px; }
 .facebook iframe { flex: none; max-width: 100%; border: 0; color-scheme: light; }
 
 /* Contact row */
@@ -79,7 +92,8 @@
 
 @media (max-width: 900px) {
   .visit { grid-template-columns: 1fr 1fr; justify-content: stretch; }
-  .notice .wrap, .split, .split--even, .connect { grid-template-columns: 1fr; }
+  .notice .wrap, .split, .split--even, .connect, .news { grid-template-columns: 1fr; }
+  .post--lead { grid-row: auto; }
   .split, .split--even { row-gap: 26px; }
   .shelf { grid-template-columns: 1fr 1fr; row-gap: 44px; }
   .hero__mark { right: -260px; }
@@ -104,6 +118,9 @@
   .visit__address { font-size: 1.125rem; }
   .visit__note { font-size: 1.0625rem; }
   .values { grid-template-columns: 1fr; gap: 26px; }
+  .post { grid-template-columns: 96px 1fr; gap: 16px; }
+  .post--lead { grid-template-columns: 1fr; gap: 14px; }
+  .post--lead .post__photo { aspect-ratio: 16 / 9; }
   .shelf li { padding-right: 16px; }
   .shelf h3 { font-size: 1.25rem; }
   .shelf h3::before { right: -16px; }

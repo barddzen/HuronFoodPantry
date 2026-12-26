@@ -10,7 +10,8 @@ This doc is the only record of outstanding work. The records carried over on 202
 
 ## To verify
 
-(none)
+- **Facebook token after 2027-03-26.** Facebook lists that as the date "data access expires". Check that new posts still reach the home page; if not, repeat recipe steps 4 and 5 in `docs/facebook-access/setup-steps.md`.
+- **Alert email for the Facebook sync.** `admin@hookedonyutz.com` was still pending confirmation on 2026-12-26; alerts don't arrive until David clicks the AWS link.
 
 ## TODO
 
@@ -22,7 +23,6 @@ This doc is the only record of outstanding work. The records carried over on 202
 
 ## Blocked
 
-- **Facebook posts on the home page.** Waiting on the pantry's Page admin to give David access (instructions sent 2026-12-26). Then follow `docs/facebook-access/setup-steps.md`; the layout is ready in `mockups/refresh/index-with-facebook-sync.html`. Until then the home page shows Facebook's standard page box.
 - **CashApp/Venmo block** (monetary page): tap-to-pay deep-link buttons (primary on mobile) + QR with "tap vs scan" explainer. Waiting on handles + QR images.
 - **Meet the Team + volunteer spotlight.** Waiting on photos + bios.
 
@@ -35,6 +35,11 @@ This doc is the only record of outstanding work. The records carried over on 202
 (none)
 
 ## Done
+
+### Facebook posts on the home page (2026-12-26, deployed + verified live)
+
+- "News from the pantry" shows the latest three Facebook posts, newest largest. `hhh-facebook-sync` runs hourly and writes `news/posts.json` and photos to the site bucket; `site/js/news.js` displays them and falls back to Facebook's page box if they can't load.
+- `#noweb` in a post keeps it off the site and `#pin` keeps it on top. Repeated text shows once, and posts without words are skipped.
 
 ### Site redesign (2026-12-26, deployed + verified live)
 
