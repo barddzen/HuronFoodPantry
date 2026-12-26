@@ -1,0 +1,92 @@
+/* Parts used by the food assistance, giving and volunteer pages */
+.section .wrap > p { max-width: 44em; }
+.stock, .trio + p { margin-top: 22px; }
+a[href^="tel:"] { white-space: nowrap; }
+.fine { color: var(--ink-soft); font-size: 1rem; }
+.stack > * + * { margin-top: 0.9em; }
+.stack > * + h3 { margin-top: 1.4em; }
+.split .stack h2 { margin-bottom: 0; }
+
+/* Lists */
+.list { padding-left: 1.5em; }
+.list li { padding-left: 0.3em; }
+.list li + li { margin-top: 0.4em; }
+.list li::marker { color: light-dark(#C41E3A, #FF9AA8); }
+.list--yes { list-style-type: '\2713'; }
+.list--no { list-style-type: '\2715'; }
+.list--yes li::marker { color: light-dark(#1E3A5F, #A8CBF2); font-weight: 700; }
+.list--no li::marker { color: light-dark(#C41E3A, #FF9AA8); font-weight: 700; }
+
+/* Short facts in a row */
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px clamp(28px, 4vw, 56px); }
+.trio--four { grid-template-columns: repeat(4, 1fr); }
+.trio h3 { margin-bottom: 4px; }
+.trio .fine { margin-top: 6px; }
+
+/* Steps in order */
+.steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px 28px; list-style: none; counter-reset: step; }
+.steps--four { grid-template-columns: repeat(4, 1fr); }
+.steps li { counter-increment: step; }
+.steps li::before { content: counter(step); display: block; margin-bottom: 6px; color: light-dark(#C41E3A, #FF9AA8); font-size: 2.25rem; font-weight: 700; line-height: 1; }
+.steps h3 { font-size: 1.25rem; margin-bottom: 4px; }
+
+/* Questions */
+.qa { display: grid; grid-template-columns: 1fr 1fr; gap: 24px clamp(40px, 7vw, 104px); }
+.qa h3 { font-size: 1.25rem; margin-bottom: 4px; }
+
+/* What a gift buys */
+.impact { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px 28px; margin-bottom: 16px; }
+.impact--three { grid-template-columns: repeat(3, 1fr); }
+.impact dt { color: var(--heading); font-size: clamp(2.25rem, 4vw, 3.25rem); font-weight: 700; line-height: 1; letter-spacing: -0.025em; }
+.impact dd { margin-top: 6px; font-size: 1.25rem; }
+
+/* Dates */
+.dates { list-style: none; }
+.dates li { display: grid; grid-template-columns: 7.5rem 1fr; gap: 24px; padding-block: 18px; border-top: 1px solid var(--rule); }
+.dates li:last-child { padding-bottom: 0; }
+.dates time { color: var(--heading); font-size: 1.75rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.015em; }
+
+/* Current needs */
+.needs { columns: 3; column-gap: clamp(28px, 4vw, 56px); list-style: none; margin-bottom: 18px; }
+.needs li { break-inside: avoid; padding-block: 5px; color: var(--heading); font-size: 1.5rem; font-weight: 700; line-height: 1.25; }
+.needs small { display: block; color: var(--ink-soft); font-size: 1.0625rem; font-weight: 400; }
+.stock { columns: 3; column-gap: clamp(28px, 4vw, 56px); }
+.stock > div { break-inside: avoid; padding-bottom: 26px; }
+.stock h3 { margin-bottom: 6px; }
+.stock ul { list-style: none; }
+.stock li { padding-left: 1.4em; text-indent: -1.4em; }
+.stock li::before { content: ''; display: inline-block; width: 1.4em; text-indent: 0; }
+.stock .top { color: var(--heading); font-weight: 700; }
+.stock .top::before { content: '\2605'; }
+.stock .top::before, .star { color: light-dark(#C41E3A, #FF9AA8); }
+
+.quote { color: var(--heading); font-size: 1.375rem; font-weight: 600; line-height: 1.4; }
+
+/* Newsletter form */
+.signup { display: grid; gap: 14px; max-width: 460px; }
+.signup label { display: grid; gap: 4px; font-weight: 600; }
+.signup input { width: 100%; padding: 12px 14px; border: 2px solid light-dark(#6B7F95, #7F96AE); border-radius: 8px; background: var(--page); color: var(--ink); font: inherit; font-weight: 400; }
+.signup .btn { justify-self: start; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+
+@media (max-width: 1080px) {
+  .steps { grid-template-columns: repeat(3, 1fr); }
+  .steps--four, .trio--four { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 900px) {
+  .trio, .qa { grid-template-columns: 1fr 1fr; }
+  .needs, .stock { columns: 2; }
+}
+@media (max-width: 620px) {
+  .trio, .trio--four, .qa { grid-template-columns: 1fr; gap: 18px; }
+  .steps, .steps--four { grid-template-columns: 1fr; gap: 16px; }
+  .steps li { display: grid; grid-template-columns: 2.4rem 1fr; }
+  .steps li::before { grid-row: 1 / 3; font-size: 1.875rem; }
+  .impact, .impact--three { grid-template-columns: 1fr 1fr; }
+  .dates li { grid-template-columns: 5rem 1fr; gap: 14px; }
+  .dates time { font-size: 1.375rem; }
+  .needs { columns: 1; }
+  .needs li { font-size: 1.3125rem; }
+  .stock { columns: 1; }
+  .hero--page .hero__actions { flex-wrap: wrap; }
+  .hero--page .hero__actions .btn { flex: 0 1 auto; padding-inline: 20px; }
+}

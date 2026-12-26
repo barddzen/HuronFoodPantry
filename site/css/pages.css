@@ -1,0 +1,114 @@
+/* Home and About sections */
+.section { padding-block: var(--section); }
+.section--band { background: var(--band); }
+.section > .wrap > h2 { margin-bottom: 0.7em; }
+
+/* Hero: the logo's own heart and hands, large, running off the edge */
+.hero { position: relative; overflow: hidden; background: var(--navy); color: #fff; }
+.hero :focus-visible { outline-color: #fff; }
+.hero__inner { position: relative; padding-block: clamp(36px, 4vw, 56px); }
+.hero__text { position: relative; z-index: 1; max-width: 700px; }
+.hero h1 { color: #fff; font-size: clamp(2.4rem, 4.2vw, 3.5rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.025em; }
+.hero p { margin-top: 16px; max-width: 34em; font-size: 1.25rem; line-height: 1.5; color: var(--on-navy-soft); }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.hero__mark { position: absolute; top: 50%; right: -30px; width: 540px; color: var(--navy-lift); transform: translateY(-48%); }
+.hero--page .hero__inner { padding-block: clamp(32px, 3.4vw, 48px); }
+.hero--page h1 { font-size: clamp(2.1rem, 3.6vw, 3rem); }
+.hero--page .hero__mark { width: 440px; right: 0; transform: translateY(-42%); }
+
+/* Visit */
+.visit { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 14px 32px; padding-block: 30px; }
+.visit h2 { font-size: 1.1875rem; letter-spacing: 0; margin-bottom: 4px; color: var(--ink-soft); font-weight: 600; }
+.visit__big { display: block; color: var(--heading); font-size: clamp(1.75rem, 2.7vw, 2.25rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.015em; white-space: nowrap; }
+.visit__address { display: block; color: var(--heading); font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
+.visit__note { grid-column: 1 / -1; }
+
+/* Campaign notice */
+.notice { background: var(--notice); color: var(--notice-ink); }
+.notice .wrap { display: grid; grid-template-columns: 1fr 2fr; gap: 12px 48px; align-items: baseline; padding-block: 24px; }
+.notice h2 { color: inherit; font-size: 1.625rem; }
+
+/* Two-column text */
+.split { display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px clamp(40px, 7vw, 104px); }
+.split h2 { margin-bottom: 0.5em; }
+.split h3 { margin-bottom: 8px; }
+.nowrap { white-space: nowrap; }
+.split p + p { margin-top: 1em; }
+.split .split__side h2 { font-size: 1.625rem; }
+.split--even { grid-template-columns: 1fr 1fr; }
+
+/* Facebook's own page box */
+.facebook { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; }
+.facebook > div { flex: 1 1 320px; }
+.facebook h2 { margin-bottom: 0.4em; }
+.facebook .btn { margin-top: 16px; color: var(--heading); }
+.facebook iframe { flex: none; max-width: 100%; border: 0; color-scheme: light; }
+
+/* Contact row */
+.connect { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 48px; }
+.connect p { overflow-wrap: anywhere; }
+
+/* Partner logos need a light ground in both themes */
+.partners { background: var(--logo-ground); color: #26313F; }
+.partners h2 { color: #1E3A5F; font-size: 1.625rem; }
+.partners__logos { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px 40px; }
+.partners__logos img { width: auto; max-width: 160px; max-height: 68px; mix-blend-mode: multiply; filter: brightness(1.04); }
+.partners :focus-visible { outline-color: #C41E3A; }
+
+/* About: facts */
+.facts { display: grid; gap: 22px; align-content: start; }
+.facts div { display: grid; grid-template-columns: 5.8rem 1fr; gap: 20px; align-items: baseline; }
+.facts dt { grid-column: 2; grid-row: 1; }
+.facts dd { grid-column: 1; grid-row: 1; justify-self: end; color: var(--heading); font-size: 2.5rem; font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
+
+/* About: items standing on a pantry shelf */
+.shelf { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 28px; list-style: none; }
+.shelf li { padding-right: 28px; }
+.shelf svg { height: 116px; width: auto; margin-left: 4px; }
+.shelf h3 { position: relative; padding-top: 34px; margin-bottom: 6px; }
+.shelf h3::before { content: ''; position: absolute; top: 0; left: 0; right: -28px; height: 12px; background: var(--shelf); }
+.shelf li:last-child h3::before { right: -28px; border-radius: 0 3px 3px 0; }
+.shelf li:first-child h3::before { border-radius: 3px 0 0 3px; }
+.shelf .fill { fill: var(--shelf-item); }
+.shelf .label { fill: var(--red); }
+.shelf .paper { fill: var(--shelf-paper); }
+
+/* About: values */
+.values { display: grid; grid-template-columns: 1fr 1fr; gap: 24px clamp(40px, 7vw, 104px); }
+.values p { margin-top: 4px; }
+
+@media (max-width: 900px) {
+  .visit { grid-template-columns: 1fr 1fr; justify-content: stretch; }
+  .notice .wrap, .split, .split--even, .connect { grid-template-columns: 1fr; }
+  .split, .split--even { row-gap: 26px; }
+  .shelf { grid-template-columns: 1fr 1fr; row-gap: 44px; }
+  .hero__mark { right: -260px; }
+}
+@media (min-width: 901px) and (max-height: 720px) {
+  .hero__inner { padding-block: 28px; }
+  .hero h1 { font-size: 2.75rem; }
+  .hero p { margin-top: 10px; font-size: 1.1875rem; }
+  .hero__actions { margin-top: 18px; }
+  .visit { padding-block: 18px; gap: 8px 32px; }
+}
+@media (max-width: 620px) {
+  .hero__inner, .hero--page .hero__inner { padding-block: 24px 26px; }
+  .hero h1, .hero--page h1 { font-size: 2.1rem; }
+  .hero p { margin-top: 12px; font-size: 1.0625rem; line-height: 1.42; }
+  .hero__actions { flex-wrap: nowrap; gap: 10px; margin-top: 18px; }
+  .hero__actions .btn { flex: 1 1 auto; padding: 14px 14px; font-size: 1.0625rem; white-space: nowrap; }
+  .hero__mark, .hero--page .hero__mark { right: -150px; width: 400px; }
+  .visit { gap: 12px 16px; padding-block: 18px 22px; }
+  .visit h2 { font-size: 1.0625rem; margin-bottom: 0; }
+  .visit__big { font-size: 1.5rem; }
+  .visit__address { font-size: 1.125rem; }
+  .visit__note { font-size: 1.0625rem; }
+  .values { grid-template-columns: 1fr; gap: 26px; }
+  .shelf li { padding-right: 16px; }
+  .shelf h3 { font-size: 1.25rem; }
+  .shelf h3::before { right: -16px; }
+  .shelf li:last-child h3::before { right: -16px; }
+  .shelf svg { height: 92px; }
+  .partners__logos { display: grid; grid-template-columns: 1fr 1fr; justify-items: center; }
+  .partners__logos img { max-width: 130px; }
+}

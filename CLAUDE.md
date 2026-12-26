@@ -20,9 +20,14 @@ site/                          # Deploy target — all files here go to S3
 ├── get-involved-volunteers.html
 ├── get-involved-projects.html # Simply Give campaign
 ├── get-involved-newsletter.html # Newsletter signup (POSTs to API Gateway)
-├── css/style.css              # Shared design system (CSS variables, no !important)
-├── js/main.js                 # Nav + footer injection, dropdowns, mobile toggle
+├── css/base.css               # Color tokens (light + dark), header, buttons, footer
+├── css/pages.css              # Hero, hours strip, Home and About sections
+├── css/inner.css              # Lists, steps, dates, needs, newsletter form
+├── js/mark.js                 # Heart-and-hands logo shape as inline SVG (load before main.js)
+├── js/main.js                 # Nav + footer injection, campaign dates, mobile menu
 └── images/                    # Logo files (webp + originals)
+
+mockups/refresh/               # Dec 2026 redesign mockups (NOT deployed); index-with-facebook-sync.html = news layout for the Facebook sync
 
 lambda/                        # Lambda function source
 ├── hhh-newsletter-signup.py   # Newsletter signup handler (Python 3.12)
@@ -75,11 +80,13 @@ aws dynamodb scan --table-name hhh-newsletter --region us-east-2 --output table
 
 ## Architecture Notes
 - Navigation and footer are injected by `js/main.js` — single source of truth
-- All styles in `css/style.css` using CSS custom properties (`:root` variables)
+- Colors are `:root` variables in `css/base.css`; dark mode follows the visitor's system setting and overrides the same variables there
 - No `!important` declarations (those were Squarespace overrides)
 - Brand colors: Navy `#1E3A5F`, Red `#C41E3A`
-- Font: Source Sans Pro with system stack fallback
-- Responsive breakpoints: 768px (mobile nav), 640px, 480px
+- Font: Source Sans Pro from Google Fonts, with system stack fallback
+- Responsive breakpoints: 1080px (mobile nav), 900px, 620px, 385px
+- Hours, address, phone and the food assistance button stay on the first screen of the home page
+- Campaigns: `CAMPAIGNS` in `js/main.js` holds each campaign's last day; everything marked `data-campaign` hides itself after it
 
 ## Content Guidelines
 - Language should be accessible — this serves community members seeking food assistance

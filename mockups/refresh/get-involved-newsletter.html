@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Mockup: Newsletter | Huron Helping Hands Food Pantry</title>
+  <link rel="icon" type="image/webp" href="images/hhh-logo.webp">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="pages.css">
+  <link rel="stylesheet" href="inner.css">
+</head>
+<body>
+  <main id="main-content">
+
+    <section class="hero hero--page">
+      <div class="wrap hero__inner">
+        <div class="hero__mark" data-mark></div>
+        <div class="hero__text">
+          <h1>Join our newsletter</h1>
+          <p>Be the first to know about special campaigns, volunteer opportunities, and community events. We promise not to flood your inbox!</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split split--even">
+        <div class="stack">
+          <!-- Mockup: this form does not send anything. -->
+          <form class="signup" onsubmit="document.getElementById('nl-message').hidden = false; return false;">
+            <label>Your name <input type="text" name="name" autocomplete="name" required></label>
+            <label>Your email address <input type="email" name="email" autocomplete="email" required></label>
+            <button type="submit" class="btn btn--red">Subscribe to Newsletter</button>
+          </form>
+          <p id="nl-message" role="status" hidden>Mockup only: nothing was sent.</p>
+          <p class="fine">We respect your privacy and will never share your information with third parties.</p>
+        </div>
+        <div class="stack">
+          <h2>What you'll receive</h2>
+          <ul class="list">
+            <li><strong>Event announcements.</strong> Special distributions, community events, and volunteer opportunities.</li>
+            <li><strong>Campaign updates.</strong> Programs like Meijer Simply Give and how you can maximize your impact.</li>
+            <li><strong>Current needs.</strong> What items we need most and how your donations make a difference.</li>
+            <li><strong>Impact stories.</strong> How your support is helping families in our community.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--band">
+      <div class="wrap stack">
+        <h2>Follow us on Facebook</h2>
+        <p>For more frequent updates, photos, and community news, follow us on Facebook!</p>
+        <p><a class="btn btn--line" href="https://www.facebook.com/profile.php?id=100067649997052" target="_blank" rel="noopener">Follow Huron Helping Hands</a></p>
+      </div>
+    </section>
+
+  </main>
+  <script src="mark.js"></script>
+  <script src="layout.js"></script>
+</body>
+</html>

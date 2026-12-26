@@ -1,7 +1,6 @@
-// Shared header/nav + footer — single source of truth
-// Note: All HTML content below is static/hardcoded (no user input), safe for insertion.
+// Shared header and footer, injected on every page. Needs mark.js loaded first.
 
-// Google Analytics (GA4) — skip on local dev so test visits stay out of the data
+// Google Analytics (GA4): skipped on local dev so test visits stay out of the data
 (function () {
   var host = window.location.hostname;
   if (host === 'localhost' || host === '127.0.0.1' || host === '') return;
@@ -19,209 +18,87 @@
   gtag('config', GA_ID);
 })();
 
-// Seasonal campaign visibility — flip to true when a campaign is actively running
-var CAMPAIGNS = { 'simply-give': true };
+// Last day each campaign runs. After it, everything marked data-campaign="name" hides itself.
+var CAMPAIGNS = { 'simply-give': '2026-12-26' };
 
-var chevron = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>';
+var MAP_URL = 'https://maps.google.com/?q=607+S+Main+St+Huron+OH+44839';
+var FACEBOOK_URL = 'https://www.facebook.com/profile.php?id=100067649997052';
+
+var brand = '<span class="brand__mark">' + MARK_SVG + '</span>'
+  + '<span class="brand__name"><strong>Huron Helping Hands</strong><span>Food Pantry, since 1996</span></span>';
+
+var giveLinks = ''
+  + '<a href="ways-to-give-monetary.html">Monetary Donations</a>'
+  + '<a href="ways-to-give-current-needs.html">Current Needs</a>'
+  + '<a href="ways-to-give-guidelines.html">Donation Guidelines</a>';
+
+var involvedLinks = ''
+  + '<a href="get-involved-volunteers.html">Volunteer</a>'
+  + '<a href="get-involved-projects.html" data-campaign="simply-give">Projects &amp; Campaigns</a>';
+
+var chevron = '<svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 
 var siteHeader = ''
   + '<a href="#main-content" class="skip-link">Skip to content</a>'
   + '<header class="site-header">'
-  + '  <div class="header-inner">'
-  + '    <a href="index.html" class="logo">'
-  + '      <img src="images/hhh-logo-full.webp" alt="Huron Helping Hands Food Pantry">'
-  + '    </a>'
-  + '    <nav class="nav-desktop">'
+  + '  <div class="topline"><div class="wrap">'
+  + '    <span class="topline__hours">Open <b>Wed 9&ndash;3</b> and <b>Thu 10&ndash;2</b></span>'
+  + '    <a class="topline__address" href="' + MAP_URL + '" target="_blank" rel="noopener">607 S. Main St, Huron</a>'
+  + '    <a href="tel:4196160088">419-616-0088</a>'
+  + '  </div></div>'
+  + '  <div class="masthead wrap">'
+  + '    <a href="index.html" class="brand">' + brand + '</a>'
+  + '    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>'
+  + '    <nav id="site-nav" class="nav" aria-label="Main">'
   + '      <a href="index.html">Home</a>'
   + '      <a href="about.html">About</a>'
   + '      <a href="events.html">Events</a>'
-  + '      <a href="receiving-goods.html">How We Can Help</a>'
-  + '      <div class="dropdown">'
-  + '        <button class="dropdown-toggle" aria-expanded="false" aria-haspopup="true">Ways to Give ' + chevron + '</button>'
-  + '        <div class="dropdown-menu">'
-  + '          <a href="ways-to-give-monetary.html">Monetary Donations</a>'
-  + '          <a href="ways-to-give-current-needs.html">Current Needs</a>'
-  + '          <a href="ways-to-give-guidelines.html">Donation Guidelines</a>'
-  + '        </div>'
-  + '      </div>'
-  + '      <div class="dropdown">'
-  + '        <button class="dropdown-toggle" aria-expanded="false" aria-haspopup="true">Get Involved ' + chevron + '</button>'
-  + '        <div class="dropdown-menu">'
-  + '          <a href="get-involved-volunteers.html">Volunteer</a>'
-  + '          <a href="get-involved-projects.html" data-campaign="simply-give">Projects &amp; Campaigns</a>'
-  + '        </div>'
-  + '      </div>'
+  + '      <details name="nav"><summary>Ways to Give' + chevron + '</summary><div class="nav__sub">' + giveLinks + '</div></details>'
+  + '      <details name="nav"><summary>Get Involved' + chevron + '</summary><div class="nav__sub">' + involvedLinks + '</div></details>'
+  + '      <a class="btn btn--red nav__help" href="receiving-goods.html">How We Can Help</a>'
   + '    </nav>'
-  + '    <button class="nav-toggle" aria-label="Toggle navigation">'
-  + '      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">'
-  + '        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>'
-  + '      </svg>'
-  + '    </button>'
   + '  </div>'
-  + '</header>'
-  + '<nav class="nav-mobile">'
-  + '  <a href="index.html">Home</a>'
-  + '  <a href="about.html">About</a>'
-  + '  <a href="events.html">Events</a>'
-  + '  <a href="receiving-goods.html">How We Can Help</a>'
-  + '  <div class="nav-mobile-section">'
-  + '    <div class="nav-mobile-section-title">Ways to Give</div>'
-  + '    <a href="ways-to-give-monetary.html">Monetary Donations</a>'
-  + '    <a href="ways-to-give-current-needs.html">Current Needs</a>'
-  + '    <a href="ways-to-give-guidelines.html">Donation Guidelines</a>'
-  + '  </div>'
-  + '  <div class="nav-mobile-section">'
-  + '    <div class="nav-mobile-section-title">Get Involved</div>'
-  + '    <a href="get-involved-volunteers.html">Volunteer</a>'
-  + '    <a href="get-involved-projects.html" data-campaign="simply-give">Projects &amp; Campaigns</a>'
-  + '  </div>'
-  + '</nav>';
+  + '</header>';
 
 var siteFooter = ''
   + '<footer class="site-footer">'
-  + '  <div class="footer-inner">'
-  + '    <div class="footer-col">'
-  + '      <strong>Huron Helping Hands Food Pantry</strong>'
-  + '      <p>607 S. Main St</p>'
-  + '      <p>Huron, OH 44839</p>'
-  + '      <p><a href="https://maps.google.com/?q=607+S+Main+St+Huron+OH+44839" target="_blank" rel="noopener">Get Directions</a></p>'
-  + '    </div>'
-  + '    <div class="footer-col">'
-  + '      <strong>Contact</strong>'
-  + '      <p>General: <a href="tel:4196160088">419-616-0088</a></p>'
-  + '      <p>Appointments: <a href="tel:4193660524">419-366-0524</a></p>'
-  + '      <p><a href="mailto:huronfoodpantry@gmail.com">huronfoodpantry@gmail.com</a></p>'
-  + '    </div>'
-  + '    <div class="footer-col">'
-  + '      <strong>Hours</strong>'
-  + '      <p>Wed: 9:00 AM &ndash; 3:00 PM</p>'
-  + '      <p>Thu: 10:00 AM &ndash; 2:00 PM</p>'
-  + '      <p><a href="https://www.facebook.com/profile.php?id=100067649997052" target="_blank" rel="noopener">Follow us on Facebook</a></p>'
-  + '    </div>'
+  + '  <div class="wrap site-footer__cols">'
+  + '    <div class="brand">' + brand + '</div>'
+  + '    <div><h2>Visit</h2><p>607 S. Main St<br>Huron, OH 44839</p><p><a href="' + MAP_URL + '" target="_blank" rel="noopener">Get directions</a></p></div>'
+  + '    <div><h2>Hours</h2><p>Wed: 9:00 AM &ndash; 3:00 PM<br>Thu: 10:00 AM &ndash; 2:00 PM</p><p><a href="' + FACEBOOK_URL + '" target="_blank" rel="noopener">Follow us on Facebook</a></p></div>'
+  + '    <div><h2>Contact</h2><p>General: <a href="tel:4196160088">419-616-0088</a><br>Appointments: <a href="tel:4193660524">419-366-0524</a></p><p><a href="mailto:huronfoodpantry@gmail.com">huronfoodpantry@gmail.com</a></p></div>'
   + '  </div>'
-  + '  <div class="footer-bottom">'
-  + '    &copy; ' + new Date().getFullYear() + ' Huron Helping Hands Food Pantry &middot; Serving our community since 1996 &middot; Registered 501(c)(3) nonprofit'
-  + '  </div>'
+  + '  <p class="wrap site-footer__legal">&copy; ' + new Date().getFullYear() + ' Huron Helping Hands Food Pantry. Registered 501(c)(3) nonprofit.</p>'
   + '</footer>';
 
-// Inject header at start of body (static content only — no user input)
 document.body.insertAdjacentHTML('afterbegin', siteHeader);
-
-// Inject footer at end of body (static content only — no user input)
 document.body.insertAdjacentHTML('beforeend', siteFooter);
 
-// Interactive behavior
-document.addEventListener('DOMContentLoaded', function() {
+document.querySelectorAll('[data-mark]').forEach(function (el) { el.innerHTML = MARK_SVG; });
 
-  // Hide surfaces for seasonal campaigns that aren't currently running
-  document.querySelectorAll('[data-campaign]').forEach(function(el) {
-    if (!CAMPAIGNS[el.getAttribute('data-campaign')]) {
-      el.style.display = 'none';
-    }
-  });
-
-  // Facebook Page Plugin — size the iframe to its container (up to 500px) so it never clips
-  (function() {
-    var wrap = document.querySelector('.fb-embed');
-    var iframe = wrap && wrap.querySelector('iframe');
-    if (!iframe) return;
-    function sizeFb() {
-      var w = Math.max(280, Math.min(500, Math.floor(wrap.clientWidth)));
-      var url = new URL(iframe.src);
-      if (parseInt(url.searchParams.get('width'), 10) === w) return;
-      url.searchParams.set('width', w);
-      iframe.setAttribute('width', w);
-      iframe.src = url.toString();
-    }
-    sizeFb();
-    var t;
-    window.addEventListener('resize', function() { clearTimeout(t); t = setTimeout(sizeFb, 250); });
-  })();
-
-  // Active page highlighting
-  var currentPage = window.location.pathname.split('/').pop() || 'index.html';
-  document.querySelectorAll('.nav-desktop a, .nav-mobile a').forEach(function(link) {
-    if (link.getAttribute('href') === currentPage) {
-      link.classList.add('active');
-    }
-  });
-
-  // Also highlight dropdown toggle if a child page is active
-  document.querySelectorAll('.nav-desktop .dropdown').forEach(function(dropdown) {
-    var links = dropdown.querySelectorAll('.dropdown-menu a');
-    links.forEach(function(link) {
-      if (link.getAttribute('href') === currentPage) {
-        dropdown.querySelector('.dropdown-toggle').classList.add('active');
-      }
-    });
-  });
-
-  // Desktop dropdown accessibility — handle multiple dropdowns
-  var dropdowns = document.querySelectorAll('.nav-desktop .dropdown');
-  dropdowns.forEach(function(dropdown) {
-    var btn = dropdown.querySelector('.dropdown-toggle');
-    if (!btn) return;
-
-    btn.addEventListener('click', function(e) {
-      e.preventDefault();
-      var expanded = btn.getAttribute('aria-expanded') === 'true';
-
-      // Close all other dropdowns first
-      dropdowns.forEach(function(other) {
-        if (other !== dropdown) {
-          other.classList.remove('dropdown--open');
-          var otherBtn = other.querySelector('.dropdown-toggle');
-          if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
-        }
-      });
-
-      btn.setAttribute('aria-expanded', String(!expanded));
-      dropdown.classList.toggle('dropdown--open');
-    });
-  });
-
-  // Close dropdowns on Escape
-  document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') {
-      dropdowns.forEach(function(dropdown) {
-        dropdown.classList.remove('dropdown--open');
-        var btn = dropdown.querySelector('.dropdown-toggle');
-        if (btn) btn.setAttribute('aria-expanded', 'false');
-      });
-    }
-  });
-
-  // Close dropdowns when clicking outside
-  document.addEventListener('click', function(e) {
-    dropdowns.forEach(function(dropdown) {
-      if (!dropdown.contains(e.target)) {
-        dropdown.classList.remove('dropdown--open');
-        var btn = dropdown.querySelector('.dropdown-toggle');
-        if (btn) btn.setAttribute('aria-expanded', 'false');
-      }
-    });
-  });
-
-  // Mobile navigation toggle
-  var toggle = document.querySelector('.nav-toggle');
-  var mobileNav = document.querySelector('.nav-mobile');
-  var hamburgerPath = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>';
-  var closePath = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>';
-
-  if (toggle && mobileNav) {
-    toggle.addEventListener('click', function() {
-      mobileNav.classList.toggle('active');
-      // Swap hamburger/X icon (static SVG paths, no user input)
-      var icon = toggle.querySelector('svg');
-      icon.innerHTML = mobileNav.classList.contains('active') ? closePath : hamburgerPath;
-    });
-
-    mobileNav.querySelectorAll('a').forEach(function(link) {
-      link.addEventListener('click', function() {
-        mobileNav.classList.remove('active');
-        var icon = toggle.querySelector('svg');
-        icon.innerHTML = hamburgerPath;
-      });
-    });
-  }
+document.querySelectorAll('[data-campaign]').forEach(function (el) {
+  var lastDay = CAMPAIGNS[el.getAttribute('data-campaign')];
+  if (!lastDay || new Date() > new Date(lastDay + 'T23:59:59')) el.hidden = true;
 });
+
+var page = window.location.pathname.split('/').pop() || 'index.html';
+document.querySelectorAll('.nav a').forEach(function (a) {
+  if (a.getAttribute('href') !== page) return;
+  a.setAttribute('aria-current', 'page');
+  var group = a.closest('details');
+  if (group) group.classList.add('nav__current');
+});
+
+var navToggle = document.querySelector('.nav-toggle');
+var nav = document.querySelector('.nav');
+navToggle.addEventListener('click', function () {
+  var open = nav.classList.toggle('nav--open');
+  navToggle.setAttribute('aria-expanded', String(open));
+  navToggle.textContent = open ? 'Close' : 'Menu';
+});
+
+function closeSubmenus(except) {
+  nav.querySelectorAll('details[open]').forEach(function (d) { if (d !== except) d.open = false; });
+}
+document.addEventListener('click', function (e) { closeSubmenus(e.target.closest('.nav details')); });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSubmenus(); });

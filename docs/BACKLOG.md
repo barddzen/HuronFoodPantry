@@ -22,6 +22,7 @@ This doc is the only record of outstanding work. The records carried over on 202
 
 ## Blocked
 
+- **Facebook posts on the home page.** Waiting on the pantry's Page admin to give David access (instructions sent 2026-12-26). Then follow `docs/facebook-access/setup-steps.md`; the layout is ready in `mockups/refresh/index-with-facebook-sync.html`. Until then the home page shows Facebook's standard page box.
 - **CashApp/Venmo block** (monetary page): tap-to-pay deep-link buttons (primary on mobile) + QR with "tap vs scan" explainer. Waiting on handles + QR images.
 - **Meet the Team + volunteer spotlight.** Waiting on photos + bios.
 
@@ -34,6 +35,15 @@ This doc is the only record of outstanding work. The records carried over on 202
 (none)
 
 ## Done
+
+### Site redesign (2026-12-26, deployed + verified live)
+
+- All 10 pages rebuilt: new header with the heart-and-hands mark and the name as text, full-width sections instead of cards, hours/address/phone on the first screen, automatic dark mode. `/card` unchanged.
+- `css/style.css` replaced by `css/base.css`, `css/pages.css`, `css/inner.css`; the logo shape lives in `js/mark.js`. The old `css/style.css` is still in the S3 bucket, unused.
+- Fixed the stray line at the top of the page: the hidden skip link was 1.6px taller than its offset.
+- The large Facebook feed box returned no posts to logged-out visitors, so it is now the small page box plus a link.
+- `CAMPAIGNS` in `js/main.js` now holds an end date instead of `true`; Simply Give surfaces hide themselves after 2026-12-26.
+- About page: "29 years" and "nearly 30 years" are now 30.
 
 ### Fall 2026 Simply Give + needs refresh (2026-09-16)
 
