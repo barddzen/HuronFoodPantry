@@ -43,6 +43,9 @@ print-assets/                  # Print deliverables (NOT deployed) — logo mast
 ├── hhh-card-qr.pdf / .png     # /card QR — vector PDF + raster, center logo, ECC-H
 └── hhh-card-qr-labels-avery22805.pdf  # 24-up QR sticker sheet; print at 100%
 
+worklog/                       # Work Log source (NOT deployed): changelog-YYYY-qN.mjs, key, row shape, tests
+scripts/publish-changelog.mjs  # Writes the Work Log to DynamoDB hhh-worklog
+
 website/                       # OLD Squarespace code-block snippets (preserved for reference)
 docs/                          # Planning documents
 ```
@@ -56,6 +59,18 @@ aws s3 sync site/ s3://www.huronhelpinghands.org/ --region us-east-2 --cache-con
 # Invalidate CloudFront cache (once distribution is created)
 aws cloudfront create-invalidation --distribution-id ECK9AA6465NAB --paths "/*"
 ```
+
+## Work Log
+Every piece of work for the pantry gets an entry, read in the HOY Portal app (no page on this site, none wanted). After shipping work:
+1. Add an entry at the top of the current quarter's `worklog/changelog-YYYY-qN.mjs`: date, `dateLabel`, title, plain-language `items`, `hours` above zero (`estimated: true` unless tracked), and `cost: 0`. The pantry is not billed; use a cost above 0 only when David gives the figure.
+2. Test, then publish (try `--dry-run` first):
+```bash
+node /Users/davidyutzy/Development/HuronFoodPantry/worklog/worklog.test.mjs
+AWS_PROFILE=claude node /Users/davidyutzy/Development/HuronFoodPantry/scripts/publish-changelog.mjs
+```
+- Table: DynamoDB `hhh-worklog` (us-east-2, keys `PK`/`SK`). The publisher only writes: it skips rows the app marked `editedInApp` and never deletes.
+- An entry's date and title make its key; don't change them once it is on an invoice.
+- `worklog/` sits outside `site/`, so the deploy sync never uploads it. Keep it there.
 
 ## AWS Resources
 - **S3 Bucket**: `www.huronhelpinghands.org` (us-east-2, static website hosting enabled)
